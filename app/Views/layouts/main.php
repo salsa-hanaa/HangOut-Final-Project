@@ -7,12 +7,16 @@
 <body class="d-flex flex-column min-vh-100">
 <nav class="navbar navbar-expand-lg navbar-tk sticky-top">
   <div class="container">
-    <a class="navbar-brand brand" href="<?= base_url('/') ?>"><i class="bi bi-ticket-perforated-fill text-accent"></i> TiketKu<span class="dot">.</span></a>
+    <a class="navbar-brand brand d-inline-flex align-items-center gap-2" href="<?= base_url('/') ?>">
+      <i class="bi bi-people-fill text-accent"></i>
+      <span class="brand-lockup"><span><?= esc(config('Tiketin')->appName) ?></span><small class="brand-tagline">Community &amp; Event Organizer</small></span>
+    </a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
     <div class="collapse navbar-collapse" id="nav">
       <ul class="navbar-nav me-auto">
         <li class="nav-item"><a class="nav-link" href="<?= base_url('/') ?>">Beranda</a></li>
         <li class="nav-item"><a class="nav-link" href="<?= base_url('events') ?>">Jelajahi Acara</a></li>
+        <li class="nav-item"><a class="nav-link" href="<?= base_url('communities') ?>">Komunitas</a></li>
         <?php if (current_user()): ?>
           <li class="nav-item"><a class="nav-link" href="<?= base_url('customer/tickets') ?>">Tiket Saya</a></li>
           <li class="nav-item"><a class="nav-link" href="<?= base_url('customer/bookings') ?>">Pesanan</a></li>
@@ -49,8 +53,11 @@
   <div class="container">
     <div class="row g-4">
       <div class="col-md-5">
-        <div class="brand text-white mb-2"><i class="bi bi-ticket-perforated-fill text-accent"></i> TiketKu</div>
-        <p class="small mb-0">Platform pemesanan dan pengelolaan tiket digital yang mudah, aman, transparan, dan efisien.</p>
+        <div class="brand text-white d-inline-flex align-items-center gap-2 mb-2">
+          <i class="bi bi-people-fill text-accent"></i>
+          <span class="brand-lockup"><span><?= esc(config('Tiketin')->appName) ?></span><small class="brand-tagline">Community &amp; Event Organizer</small></span>
+        </div>
+        <p class="small mb-0">Temukan komunitas, ikuti acara, dan berkumpul dengan orang-orang yang punya minat serupa.</p>
       </div>
       <div class="col-6 col-md-3">
         <h6 class="text-white">Jelajahi</h6>
@@ -61,7 +68,7 @@
         <ul class="list-unstyled small"><li><i class="bi bi-envelope"></i> support@tiketin.test</li><li><i class="bi bi-whatsapp"></i> 0812-0000-0000</li></ul>
       </div>
     </div>
-    <hr class="border-secondary"><div class="small">&copy; <?= date('Y') ?> TiketKu. Dibangun dengan CodeIgniter 4.</div>
+    <hr class="border-secondary"><div class="small">&copy; <?= date('Y') ?> <?= esc(config('Tiketin')->appName) ?>. Dibangun dengan CodeIgniter 4.</div>
   </div>
 </footer>
 <script src="<?= base_url('assets/vendor/bootstrap/bootstrap.bundle.min.js') ?>"></script>

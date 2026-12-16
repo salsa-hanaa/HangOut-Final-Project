@@ -71,9 +71,9 @@ class PaymentService
             'va_bca'     => '39358' . $num,
             'va_bni'     => '8810' . $num,
             'va_mandiri' => '89508' . $num,
-            'qris'       => 'QRIS|TiketKu|' . $reference . '|' . (int) $amount,
+            'qris'       => 'QRIS|' . config('Tiketin')->appName . '|' . $reference . '|' . (int) $amount,
             'ewallet'    => 'EW-' . $num,
-            default      => 'BCA 1234567890 a.n. PT TiketKu Indonesia',
+            default      => 'BCA 1234567890 a.n. ' . config('Tiketin')->appName,
         };
     }
 

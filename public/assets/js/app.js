@@ -1,4 +1,4 @@
-// TiketKu - interaksi umum
+// Hangout - interaksi umum
 document.addEventListener('DOMContentLoaded', () => {
   // Konfirmasi aksi berbahaya (form dengan data-confirm)
   document.querySelectorAll('form[data-confirm]').forEach(f => {

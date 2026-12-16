@@ -64,4 +64,9 @@ class Services extends BaseService
     {
         return $getShared ? static::getSharedInstance('notificationService') : new \App\Services\NotificationService();
     }
+
+    public static function communityService(bool $getShared = true): \App\Services\CommunityService
+    {
+        return $getShared ? static::getSharedInstance('communityService') : new \App\Services\CommunityService();
+    }
 }

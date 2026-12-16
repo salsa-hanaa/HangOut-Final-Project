@@ -1,4 +1,4 @@
-/* TiketKu Design System */
+/* Hangout Design System */
 :root {
   --tk-primary: #123B72;
   --tk-secondary: #2563EB;
@@ -36,6 +36,8 @@ a { text-decoration: none; }
 .navbar-tk { background: #fff; border-bottom: 1px solid var(--tk-border); }
 .brand { font-weight: 800; letter-spacing: .5px; color: var(--tk-primary) !important; font-size: 1.35rem; }
 .brand .dot { color: var(--tk-accent); }
+.brand-lockup { display: inline-flex; flex-direction: column; line-height: 1.05; }
+.brand-tagline { font-size: .56rem; font-weight: 600; letter-spacing: .04em; }
 
 /* Hero */
 .hero { background: linear-gradient(135deg, var(--tk-primary) 0%, #1b4f97 55%, var(--tk-secondary) 100%); color: #fff; padding: 48px 0 104px; position: relative; overflow: hidden; }

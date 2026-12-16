@@ -10,6 +10,10 @@ use CodeIgniter\Router\RouteCollection;
 $routes->get('/', 'HomeController::index');
 $routes->get('events', 'EventController::index');
 $routes->get('events/(:segment)', 'EventController::show/$1');
+$routes->get('communities', 'CommunityController::index');
+$routes->get('communities/(:segment)', 'CommunityController::show/$1');
+$routes->post('communities/(:segment)/join', 'CommunityController::join/$1', ['filter' => 'role']);
+$routes->post('communities/(:segment)/leave', 'CommunityController::leave/$1', ['filter' => 'role']);
 
 // ------------------------------------------------------------------
 // Authentication
@@ -62,6 +66,14 @@ $routes->group('admin', ['namespace' => 'App\Controllers\Admin'], static functio
     $routes->get('profile', '\App\Controllers\ProfileController::index', $all);
     $routes->post('profile', '\App\Controllers\ProfileController::update', $all);
     $routes->post('profile/password', '\App\Controllers\ProfileController::password', $all);
+
+    // Community management
+    $routes->get('communities', 'CommunityController::index', $mgr);
+    $routes->get('communities/new', 'CommunityController::new', $mgr);
+    $routes->post('communities', 'CommunityController::create', $mgr);
+    $routes->get('communities/(:num)/edit', 'CommunityController::edit/$1', $mgr);
+    $routes->put('communities/(:num)', 'CommunityController::update/$1', $mgr);
+    $routes->delete('communities/(:num)', 'CommunityController::delete/$1', $mgr);
 
     // Events (PUT/DELETE via form method spoofing _method)
     $routes->get('events', 'EventController::index', $mgr);

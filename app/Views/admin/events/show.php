@@ -3,6 +3,7 @@
 <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
   <?= status_badge($event['status']) ?>
   <span class="text-secondary small"><i class="bi bi-calendar3"></i> <?= tgl_indo($event['event_date'], true) ?> · <?= substr($event['start_time'], 0, 5) ?> · <?= esc($event['venue']) ?></span>
+  <?php if (! empty($event['community_name'])): ?><a class="small" href="<?= base_url('communities/' . $event['community_slug']) ?>" target="_blank"><?= esc($event['community_name']) ?></a><?php endif ?>
   <div class="ms-auto d-flex flex-wrap gap-2">
     <a href="<?= base_url('events/' . $event['slug']) ?>" target="_blank" class="btn btn-sm btn-light border"><i class="bi bi-box-arrow-up-right"></i> Lihat</a>
     <a href="<?= base_url('admin/events/' . $event['id'] . '/edit') ?>" class="btn btn-sm btn-light border"><i class="bi bi-pencil"></i> Ubah</a>

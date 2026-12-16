@@ -3,7 +3,7 @@
 <style>@media print {.no-print{display:none}} body{background:#fff}</style></head>
 <body><div class="container py-4" style="max-width:640px">
   <div class="d-flex justify-content-between align-items-center mb-4">
-    <div class="brand"><i class="bi bi-ticket-perforated-fill text-accent"></i> TiketKu</div>
+    <div class="brand"><i class="bi bi-people-fill text-accent"></i> <?= esc(config('Tiketin')->appName) ?></div>
     <button class="btn btn-primary no-print" onclick="window.print()"><i class="bi bi-printer"></i> Cetak</button>
   </div>
   <h1 class="h4 fw-bold">Bukti Transaksi</h1>
@@ -23,5 +23,5 @@
     <tr><td colspan="3" class="text-end">Diskon</td><td class="text-end">-<?= rupiah($booking['discount']) ?></td></tr>
     <tr class="fw-bold"><td colspan="3" class="text-end">TOTAL DIBAYAR</td><td class="text-end"><?= rupiah($payment['amount']) ?></td></tr>
   </table>
-  <p class="small text-secondary">Dokumen ini dibuat otomatis oleh sistem TiketKu dan sah tanpa tanda tangan.</p>
+  <p class="small text-secondary">Dokumen ini dibuat otomatis oleh sistem <?= esc(config('Tiketin')->appName) ?> dan sah tanpa tanda tangan.</p>
 </div></body></html>

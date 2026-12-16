@@ -11,18 +11,20 @@ class EventModel extends Model
     protected $returnType    = 'array';
     protected $useSoftDeletes = true;
     protected $useTimestamps = true;
-    protected $allowedFields = ['organizer_id','category_id','event_name','slug','description','poster','event_date','start_time','end_time','venue','address','city','status'];
+    protected $allowedFields = ['organizer_id','community_id','category_id','event_name','slug','description','poster','event_date','start_time','end_time','venue','address','city','status'];
 
     /** Query dasar event + kategori + organizer + ringkasan harga/stok. */
     public function withDetails()
     {
         $db = $this->db;
         return $this->select('events.*, event_categories.category_name, event_categories.slug AS category_slug, users.name AS organizer_name,
+                communities.community_name, communities.slug AS community_slug,
                 (SELECT MIN(tc.price) FROM ticket_categories tc WHERE tc.event_id = events.id AND tc.status = \'active\' AND tc.deleted_at IS NULL) AS min_price,
                 (SELECT COALESCE(SUM(tc.quota - tc.reserved_qty - tc.sold_qty),0) FROM ticket_categories tc WHERE tc.event_id = events.id AND tc.status = \'active\' AND tc.deleted_at IS NULL) AS available_qty,
                 (SELECT COALESCE(SUM(tc.sold_qty),0) FROM ticket_categories tc WHERE tc.event_id = events.id AND tc.deleted_at IS NULL) AS sold_total', false)
             ->join('event_categories', 'event_categories.id = events.category_id', 'left')
-            ->join('users', 'users.id = events.organizer_id', 'left');
+            ->join('users', 'users.id = events.organizer_id', 'left')
+            ->join('communities', 'communities.id = events.community_id', 'left');
     }
 
     /** Event yang tayang untuk publik (published & belum lewat). */

@@ -13,13 +13,17 @@ $is   = static fn (string $p) => str_starts_with($path, $p) ? 'active' : '';
 <body>
 <div class="admin-wrap">
   <aside class="sidebar p-3">
-    <a class="brand d-block mb-3 px-2" href="<?= base_url('admin/dashboard') ?>"><i class="bi bi-ticket-perforated-fill text-accent"></i> TiketKu</a>
+    <a class="brand d-flex align-items-center gap-2 mb-3 px-2" href="<?= base_url('admin/dashboard') ?>">
+      <i class="bi bi-people-fill text-accent"></i>
+      <span class="brand-lockup"><span><?= esc(config('Tiketin')->appName) ?></span><small class="brand-tagline">Community &amp; Event Organizer</small></span>
+    </a>
     <div class="small px-2 mb-2"><span class="badge text-bg-warning"><?= role_label($u['role']) ?></span></div>
     <nav class="nav flex-column gap-1">
       <a class="nav-link <?= $is('admin/dashboard') ?>" href="<?= base_url('admin/dashboard') ?>"><i class="bi bi-speedometer2"></i> Dashboard</a>
       <?php if (has_role('admin', 'organizer')): ?>
         <div class="nav-heading">Acara & Tiket</div>
         <a class="nav-link <?= $is('admin/events') . $is('admin/tickets') ?>" href="<?= base_url('admin/events') ?>"><i class="bi bi-calendar-event"></i> Data Acara</a>
+        <a class="nav-link <?= $is('admin/communities') ?>" href="<?= base_url('admin/communities') ?>"><i class="bi bi-people"></i> Komunitas</a>
         <?php if (has_role('admin')): ?><a class="nav-link <?= $is('admin/categories') ?>" href="<?= base_url('admin/categories') ?>"><i class="bi bi-tags"></i> Kategori Acara</a><?php endif ?>
         <div class="nav-heading">Transaksi</div>
         <a class="nav-link <?= $is('admin/bookings') ?>" href="<?= base_url('admin/bookings') ?>"><i class="bi bi-cart-check"></i> Pemesanan</a>

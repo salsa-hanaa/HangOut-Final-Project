@@ -10,12 +10,13 @@
 </div>
 <div class="card"><div class="card-body table-responsive">
   <table class="table align-middle datatable">
-    <thead><tr><th>Acara</th><th>Tanggal</th><th>Kategori</th><?php if (has_role('admin')): ?><th>Organizer</th><?php endif ?><th>Terjual</th><th>Status</th><th></th></tr></thead>
+    <thead><tr><th>Acara</th><th>Tanggal</th><th>Kategori</th><th>Komunitas</th><?php if (has_role('admin')): ?><th>Organizer</th><?php endif ?><th>Terjual</th><th>Status</th><th></th></tr></thead>
     <tbody><?php foreach ($events as $e): ?>
       <tr>
         <td><div class="d-flex gap-2 align-items-center"><img src="<?= poster_url($e['poster']) ?>" width="64" height="36" style="object-fit:cover" class="rounded"><div><div class="fw-semibold"><?= esc($e['event_name']) ?></div><div class="small text-secondary"><?= esc($e['venue']) ?>, <?= esc($e['city']) ?></div></div></div></td>
         <td data-order="<?= $e['event_date'] ?>" class="small"><?= tgl_indo($e['event_date']) ?></td>
         <td class="small"><?= esc($e['category_name']) ?></td>
+        <td class="small"><?= esc($e['community_name'] ?? '-') ?></td>
         <?php if (has_role('admin')): ?><td class="small"><?= esc($e['organizer_name']) ?></td><?php endif ?>
         <td><?= (int) $e['sold_total'] ?></td>
         <td><?= $e['deleted_at'] ? '<span class="badge text-bg-danger">Terhapus</span>' : status_badge($e['status']) ?></td>

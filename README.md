@@ -1,6 +1,6 @@
-# TIKETKU — Online Ticket Booking & Management System
+# HANGOUT — Community & Event Organizer
 
-Aplikasi web pemesanan dan pengelolaan tiket acara berbasis **CodeIgniter 4**, **PHP 8.2+**, **MySQL/MariaDB**, dan **Bootstrap 5**, dibangun sesuai *PRD TIKETIN v1.0* (cakupan MVP bagian 15.1).  
+Aplikasi community dan event organizer berbasis **CodeIgniter 4**, **PHP 8.2+**, **MySQL/MariaDB**, dan **Bootstrap 5**. Hangout mengelola komunitas, keanggotaan, acara, pendaftaran peserta, dan kehadiran; fitur tiket dan pembayaran yang sudah ada tetap tersedia.
 Nama: Salsabila Hana Adniah  
 NRP: 5025251191  
 Kelas: PBKK C  
@@ -39,6 +39,7 @@ Kelas: PBKK C
 |---|---|
 | **Authentication** | Registrasi, login, logout, lupa & reset password (token 1 jam), pembatasan percobaan login, RBAC 4 role |
 | **Event Management** | CRUD acara, upload poster (aman), kategori acara, jadwal, lokasi, status (draft → menunggu persetujuan → published → arsip/batal), pencarian & filter |
+| **Community** | CRUD komunitas oleh admin/organizer, acara terhubung ke komunitas, pengguna dapat bergabung atau keluar, halaman publik komunitas dan daftar acara |
 | **Ticket Management** | Kategori tiket (Early Bird/Regular/VIP), harga, kuota, periode jual, maks. per pesanan, aktif/nonaktif, sisa stok real-time |
 | **Booking** | Pilih tiket → checkout (data pemesan & peserta) → nomor booking unik, reservasi stok atomik, batas bayar 15 menit, pembatalan, kedaluwarsa otomatis |
 | **Payment** | VA BCA/BNI/Mandiri, QRIS, e-wallet, transfer manual; webhook ber-signature HMAC, idempotensi, verifikasi manual, refund, bukti transaksi |
@@ -99,12 +100,13 @@ Booking yang lewat batas bayar sudah dikedaluwarsakan otomatis saat ada kunjunga
 
 ## 4. Cara Mencoba Alur Lengkap
 
-1. Login sebagai **customer** → buka acara → pilih jumlah tiket → **Pesan Sekarang**.
-2. Isi data pemesan/peserta → **Buat Pesanan** (stok dikunci 15 menit).
-3. Pilih metode pembayaran (mis. Virtual Account) → di halaman instruksi klik **Simulasikan Bayar Berhasil** (mode sandbox).
-4. E-ticket langsung terbit → buka **Tiket Saya** → lihat QR atau unduh PDF.
-5. Login sebagai **officer** → **Scan / Validasi QR** → pilih acara → nyalakan kamera (atau tempel token QR) → check-in. Scan kedua kalinya akan **ditolak**.
-6. Login sebagai **admin/organizer** → lihat dashboard, laporan PDF/Excel, rekap kehadiran.
+1. Login sebagai **customer** → buka **Komunitas** → pilih komunitas → **Gabung komunitas**. Keanggotaan terbuka dan bisa dibatalkan kapan saja.
+2. Dari halaman komunitas, buka acara yang tersedia lalu pilih jumlah tiket → **Pesan Sekarang**.
+3. Isi data pemesan/peserta → **Buat Pesanan** (stok dikunci 15 menit).
+4. Pilih metode pembayaran (mis. Virtual Account) → di halaman instruksi klik **Simulasikan Bayar Berhasil** (mode sandbox).
+5. E-ticket langsung terbit → buka **Tiket Saya** → lihat QR atau unduh PDF.
+6. Login sebagai **officer** → **Scan / Validasi QR** → pilih acara → nyalakan kamera (atau tempel token QR) → check-in. Scan kedua kalinya akan **ditolak**.
+7. Login sebagai **admin/organizer** → kelola komunitas dan acara, lalu lihat dashboard, laporan PDF/Excel, serta rekap kehadiran.
 
 Untuk **transfer manual**: customer memilih "Transfer Bank", lalu admin/organizer menekan **Verifikasi** di menu Pembayaran.
 
@@ -132,21 +134,24 @@ app/
 │   ├── BookingService.php    # harga, reservasi stok atomik, expire/cancel
 │   ├── PaymentService.php    # pembayaran, webhook, verifikasi, refund
 │   ├── TicketService.php     # penerbitan e-ticket & check-in atomik
+│   ├── CommunityService.php  # keanggotaan komunitas
 │   ├── QRCodeService.php     # gambar QR
 │   ├── ETicketPdfService.php # PDF e-ticket (Dompdf)
 │   ├── ReportService.php     # laporan + ekspor PDF/Excel + statistik dashboard
 │   └── NotificationService.php
 ├── Filters/                  # AuthFilter, GuestFilter, RoleFilter (RBAC)
-├── Models/                   # 13 model sesuai tabel PRD
-├── Database/Migrations/      # 13 migrasi dengan FK, unique index, soft delete
+├── Models/                   # model sesuai tabel PRD
+├── Database/Migrations/      # migrasi dengan FK, unique index, soft delete
 ├── Database/Seeds/           # data awal + demo (dibuat lewat Service Layer)
 ├── Commands/ExpireBookings.php
 └── Views/                    # Bootstrap 5, responsif
 database/
 ├── tiketin.sql               # skema + data demo (impor phpMyAdmin)
 └── tiketin_schema.sql        # DDL saja
-tests/                        # 45 test PHPUnit (unit, database, feature)
+tests/                        # test PHPUnit (unit, database, feature)
 ```
+
+Admin dan organizer dapat mengelola komunitas melalui menu **Komunitas**. Organizer hanya mengelola komunitas miliknya; setiap acara baru harus dikaitkan dengan salah satu komunitas yang dikelolanya. Pengguna yang login dapat bergabung atau keluar dari komunitas melalui halaman publik **Komunitas**. Pemilik komunitas tetap menjadi anggota dan tidak dapat keluar sebelum kepemilikan dialihkan.
 
 ### ERD
 
@@ -154,6 +159,10 @@ tests/                        # 45 test PHPUnit (unit, database, feature)
 erDiagram
     roles ||--o{ users : has
     users ||--o{ events : organizes
+    users ||--o{ communities : owns
+    communities ||--o{ community_members : has
+    users ||--o{ community_members : joins
+    communities ||--o{ events : hosts
     event_categories ||--o{ events : groups
     events ||--o{ ticket_categories : offers
     users ||--o{ bookings : makes
@@ -201,4 +210,4 @@ Cakupan test: perhitungan harga & stok, booking/reservasi/expire/anti-oversell, 
 ## 10. Pengembangan Berikutnya (PRD 15.2)
 
 Promo/voucher (kolom `discount` sudah tersedia), integrasi gateway riil, notifikasi WhatsApp, refund otomatis, seating plan, aplikasi mobile.
-# TiketKu
+# Hangout — Community & Event Organizer

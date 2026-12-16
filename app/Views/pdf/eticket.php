@@ -16,7 +16,7 @@
 </style></head><body>
 <?php foreach ($tickets as $t): ?>
 <div class="ticket">
-  <div class="head"><span class="cat"><?= esc($t['ticket_name']) ?></span><div class="brand">TiketKu<span>.</span> E-TICKET</div><div class="title"><?= esc($t['event_name']) ?></div></div>
+  <div class="head"><span class="cat"><?= esc($t['ticket_name']) ?></span><div class="brand"><?= esc(config('Tiketin')->appName) ?> · E-TICKET</div><div class="title"><?= esc($t['event_name']) ?></div></div>
   <table class="body"><tr>
     <td>
       <div class="lbl">Nama Peserta</div><div class="val"><?= esc($t['attendee_name']) ?></div>

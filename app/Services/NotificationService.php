@@ -49,7 +49,7 @@ class NotificationService
             $email = service('email');
             $email->setFrom(config(Tiketin::class)->mailFrom, config(Tiketin::class)->appName);
             $email->setTo($user['email']);
-            $email->setSubject('Reset Password TiketKu');
+            $email->setSubject('Reset Password ' . config(Tiketin::class)->appName);
             $email->setMailType('html');
             $email->setMessage(view('emails/reset', ['user' => $user, 'link' => $link]));
             return $email->send();

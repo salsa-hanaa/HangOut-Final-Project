@@ -225,12 +225,51 @@ INSERT INTO `event_officers` VALUES
 (3,5,4,'2026-12-03 08:13:37');
 /*!40000 ALTER TABLE `event_officers` ENABLE KEYS */;
 UNLOCK TABLES;
+DROP TABLE IF EXISTS `community_members`;
+DROP TABLE IF EXISTS `communities`;
+CREATE TABLE `communities` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `owner_id` int(10) unsigned NOT NULL,
+  `community_name` varchar(120) NOT NULL,
+  `slug` varchar(140) NOT NULL,
+  `description` text DEFAULT NULL,
+  `created_at` datetime DEFAULT NULL,
+  `updated_at` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `slug` (`slug`),
+  KEY `owner_id` (`owner_id`),
+  CONSTRAINT `communities_owner_id_foreign` FOREIGN KEY (`owner_id`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+LOCK TABLES `communities` WRITE;
+INSERT INTO `communities` VALUES
+(1,2,'Nusantara Developer Community','nusantara-developer-community','Komunitas meetup dan kegiatan kreatif yang diselenggarakan oleh Nusantara Event Organizer.','2026-12-03 08:13:37','2026-12-03 08:13:37'),
+(2,3,'Kampus Kreatif','kampus-kreatif','Komunitas kegiatan kampus dan teknologi yang dikelola Kampus Kreatif EO.','2026-12-03 08:13:37','2026-12-03 08:13:37');
+UNLOCK TABLES;
+
+CREATE TABLE `community_members` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `community_id` int(10) unsigned NOT NULL,
+  `user_id` int(10) unsigned NOT NULL,
+  `joined_at` datetime NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `community_id_user_id` (`community_id`,`user_id`),
+  KEY `user_id` (`user_id`),
+  CONSTRAINT `community_members_community_id_foreign` FOREIGN KEY (`community_id`) REFERENCES `communities` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `community_members_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+LOCK TABLES `community_members` WRITE;
+INSERT INTO `community_members` VALUES
+(1,1,2,'2026-12-03 08:13:37'),
+(2,2,3,'2026-12-03 08:13:37');
+UNLOCK TABLES;
+
 DROP TABLE IF EXISTS `events`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
 CREATE TABLE `events` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `organizer_id` int(10) unsigned NOT NULL,
+  `community_id` int(10) unsigned DEFAULT NULL,
   `category_id` int(10) unsigned NOT NULL,
   `event_name` varchar(200) NOT NULL,
   `slug` varchar(220) NOT NULL,
@@ -249,8 +288,10 @@ CREATE TABLE `events` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `slug` (`slug`),
   KEY `organizer_id` (`organizer_id`),
+  KEY `events_community_id_index` (`community_id`),
   KEY `category_id` (`category_id`),
   KEY `status_event_date` (`status`,`event_date`),
+  CONSTRAINT `events_community_id_foreign` FOREIGN KEY (`community_id`) REFERENCES `communities` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
   CONSTRAINT `events_category_id_foreign` FOREIGN KEY (`category_id`) REFERENCES `event_categories` (`id`) ON UPDATE CASCADE,
   CONSTRAINT `events_organizer_id_foreign` FOREIGN KEY (`organizer_id`) REFERENCES `users` (`id`) ON UPDATE CASCADE
 ) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -259,13 +300,13 @@ CREATE TABLE `events` (
 LOCK TABLES `events` WRITE;
 /*!40000 ALTER TABLE `events` DISABLE KEYS */;
 INSERT INTO `events` VALUES
-(1,2,2,'Konser Harmoni Nusantara 2027','konser-harmoni-nusantara-2027','Malam penuh musik dari musisi lintas generasi Indonesia. Nikmati penampilan orkestra, band, dan penyanyi solo dengan tata cahaya spektakuler.',NULL,'2027-01-02','19:00:00','23:00:00','Istora Senayan','Jl. Pintu Satu Senayan, Gelora, Tanah Abang, Jakarta Pusat','Jakarta','published','2026-12-03 08:13:37','2026-12-03 08:13:37',NULL),
-(2,2,1,'Workshop Laravel & CodeIgniter untuk Pemula','workshop-php-framework-pemula','Workshop praktik membangun aplikasi web dengan framework PHP modern. Peserta membawa laptop sendiri. Termasuk sertifikat, makan siang, dan materi.',NULL,'2026-12-17','09:00:00','16:00:00','Gedung Cyber Lt. 3','Jl. Kuningan Barat No. 8, Jakarta Selatan','Jakarta','published','2026-12-03 08:13:37','2026-12-03 08:13:37',NULL),
-(3,3,3,'Seminar Nasional Pendidikan Digital','seminar-nasional-pendidikan-digital','Seminar nasional yang membahas transformasi pendidikan di era kecerdasan buatan bersama akademisi dan praktisi.',NULL,'2026-12-24','08:00:00','15:00:00','Auditorium Universitas Gadjah Mada','Bulaksumur, Sleman, D.I. Yogyakarta','Yogyakarta','published','2026-12-03 08:13:37','2026-12-03 08:13:37',NULL),
-(4,2,4,'Festival Kuliner & Kriya Bandung','festival-kuliner-kriya-bandung','Festival tiga hari yang menghadirkan lebih dari 150 tenant kuliner dan kriya lokal, live music, dan workshop kerajinan.',NULL,'2027-01-17','10:00:00','22:00:00','Lapangan Gasibu','Jl. Diponegoro, Citarum, Bandung Wetan, Kota Bandung','Bandung','published','2026-12-03 08:13:37','2026-12-03 08:13:37',NULL),
-(5,3,5,'Meetup Komunitas Developer Surabaya','meetup-developer-surabaya','Meetup bulanan komunitas developer: lightning talk, networking, dan sesi tanya jawab.',NULL,'2026-12-13','18:30:00','21:30:00','Coworking Space Koridor','Jl. Tunjungan No. 1-3, Genteng, Surabaya','Surabaya','published','2026-12-03 08:13:37','2026-12-03 08:13:37',NULL),
-(6,2,1,'Seminar UI/UX Design Fundamental','seminar-ui-ux-design-fundamental','Belajar dasar riset pengguna, wireframing, dan prototyping bersama desainer produk berpengalaman.',NULL,'2027-02-01','13:00:00','17:00:00','Hotel Santika','Jl. Pandanaran No. 116, Semarang','Semarang','published','2026-12-03 08:13:37','2026-12-03 08:13:37',NULL),
-(7,3,5,'Hackathon Kampus 2027','hackathon-kampus-2027','Kompetisi membangun produk digital selama 24 jam.',NULL,'2027-02-16','08:00:00','20:00:00','Gedung Serbaguna ITS','Kampus ITS Sukolilo, Surabaya','Surabaya','pending','2026-12-03 08:13:37','2026-12-03 08:13:37',NULL);
+(1,2,1,2,'Konser Harmoni Nusantara 2027','konser-harmoni-nusantara-2027','Malam penuh musik dari musisi lintas generasi Indonesia. Nikmati penampilan orkestra, band, dan penyanyi solo dengan tata cahaya spektakuler.',NULL,'2027-01-02','19:00:00','23:00:00','Istora Senayan','Jl. Pintu Satu Senayan, Gelora, Tanah Abang, Jakarta Pusat','Jakarta','published','2026-12-03 08:13:37','2026-12-03 08:13:37',NULL),
+(2,2,1,1,'Workshop Laravel & CodeIgniter untuk Pemula','workshop-php-framework-pemula','Workshop praktik membangun aplikasi web dengan framework PHP modern. Peserta membawa laptop sendiri. Termasuk sertifikat, makan siang, dan materi.',NULL,'2026-12-17','09:00:00','16:00:00','Gedung Cyber Lt. 3','Jl. Kuningan Barat No. 8, Jakarta Selatan','Jakarta','published','2026-12-03 08:13:37','2026-12-03 08:13:37',NULL),
+(3,3,2,3,'Seminar Nasional Pendidikan Digital','seminar-nasional-pendidikan-digital','Seminar nasional yang membahas transformasi pendidikan di era kecerdasan buatan bersama akademisi dan praktisi.',NULL,'2026-12-24','08:00:00','15:00:00','Auditorium Universitas Gadjah Mada','Bulaksumur, Sleman, D.I. Yogyakarta','Yogyakarta','published','2026-12-03 08:13:37','2026-12-03 08:13:37',NULL),
+(4,2,1,4,'Festival Kuliner & Kriya Bandung','festival-kuliner-kriya-bandung','Festival tiga hari yang menghadirkan lebih dari 150 tenant kuliner dan kriya lokal, live music, dan workshop kerajinan.',NULL,'2027-01-17','10:00:00','22:00:00','Lapangan Gasibu','Jl. Diponegoro, Citarum, Bandung Wetan, Kota Bandung','Bandung','published','2026-12-03 08:13:37','2026-12-03 08:13:37',NULL),
+(5,3,2,5,'Meetup Komunitas Developer Surabaya','meetup-developer-surabaya','Meetup bulanan komunitas developer: lightning talk, networking, dan sesi tanya jawab.',NULL,'2026-12-13','18:30:00','21:30:00','Coworking Space Koridor','Jl. Tunjungan No. 1-3, Genteng, Surabaya','Surabaya','published','2026-12-03 08:13:37','2026-12-03 08:13:37',NULL),
+(6,2,1,1,'Seminar UI/UX Design Fundamental','seminar-ui-ux-design-fundamental','Belajar dasar riset pengguna, wireframing, dan prototyping bersama desainer produk berpengalaman.',NULL,'2027-02-01','13:00:00','17:00:00','Hotel Santika','Jl. Pandanaran No. 116, Semarang','Semarang','published','2026-12-03 08:13:37','2026-12-03 08:13:37',NULL),
+(7,3,2,5,'Hackathon Kampus 2027','hackathon-kampus-2027','Kompetisi membangun produk digital selama 24 jam.',NULL,'2027-02-16','08:00:00','20:00:00','Gedung Serbaguna ITS','Kampus ITS Sukolilo, Surabaya','Surabaya','pending','2026-12-03 08:13:37','2026-12-03 08:13:37',NULL);
 /*!40000 ALTER TABLE `events` ENABLE KEYS */;
 UNLOCK TABLES;
 DROP TABLE IF EXISTS `migrations`;
@@ -280,7 +321,7 @@ CREATE TABLE `migrations` (
   `time` int(11) NOT NULL,
   `batch` int(11) unsigned NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=27 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=28 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 LOCK TABLES `migrations` WRITE;
@@ -298,7 +339,8 @@ INSERT INTO `migrations` VALUES
 (23,'2026-12-03-000010','App\\Database\\Migrations\\CreateCheckIns','default','App',1796260417,1),
 (24,'2026-12-03-000011','App\\Database\\Migrations\\CreatePaymentLogs','default','App',1796260417,1),
 (25,'2026-12-03-000012','App\\Database\\Migrations\\CreateActivityLogs','default','App',1796260417,1),
-(26,'2026-12-03-000013','App\\Database\\Migrations\\CreateEventOfficers','default','App',1796260417,1);
+(26,'2026-12-03-000013','App\\Database\\Migrations\\CreateEventOfficers','default','App',1796260417,1),
+(27,'2026-12-16-000014','App\\Database\\Migrations\\CreateCommunitiesAndMemberships','default','App',1797418992,2);
 /*!40000 ALTER TABLE `migrations` ENABLE KEYS */;
 UNLOCK TABLES;
 DROP TABLE IF EXISTS `payment_logs`;

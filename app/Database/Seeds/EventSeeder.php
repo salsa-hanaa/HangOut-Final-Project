@@ -20,6 +20,27 @@ class EventSeeder extends Seeder
             $this->db->table('event_categories')->insert(['category_name' => $n, 'slug' => $s, 'icon' => $i, 'description' => $d, 'created_at' => $now]);
         }
 
+        $communityIds = [];
+        foreach ([
+            [2, 'Nusantara Developer Community', 'nusantara-developer-community', 'Komunitas meetup dan kegiatan kreatif yang diselenggarakan oleh Nusantara Event Organizer.'],
+            [3, 'Kampus Kreatif', 'kampus-kreatif', 'Komunitas kegiatan kampus dan teknologi yang dikelola Kampus Kreatif EO.'],
+        ] as [$ownerId, $name, $slug, $description]) {
+            $this->db->table('communities')->insert([
+                'owner_id'       => $ownerId,
+                'community_name' => $name,
+                'slug'           => $slug,
+                'description'    => $description,
+                'created_at'     => $now,
+                'updated_at'     => $now,
+            ]);
+            $communityIds[$ownerId] = (int) $this->db->insertID();
+            $this->db->table('community_members')->insert([
+                'community_id' => $communityIds[$ownerId],
+                'user_id'      => $ownerId,
+                'joined_at'    => $now,
+            ]);
+        }
+
         $d = static fn (int $days) => date('Y-m-d', strtotime("+{$days} days"));
         $events = [
             // organizer, category, name, slug, days, start, end, venue, city, address, desc, tickets[name, price, quota, max]
@@ -44,7 +65,7 @@ class EventSeeder extends Seeder
         ];
         foreach ($events as [$org, $cat, $name, $slug, $days, $st, $en, $venue, $city, $addr, $desc, $tickets]) {
             $this->db->table('events')->insert([
-                'organizer_id' => $org + 0, 'category_id' => $cat, 'event_name' => $name, 'slug' => $slug, 'description' => $desc,
+                'organizer_id' => $org + 0, 'community_id' => $communityIds[$org], 'category_id' => $cat, 'event_name' => $name, 'slug' => $slug, 'description' => $desc,
                 'event_date' => $d($days), 'start_time' => $st, 'end_time' => $en, 'venue' => $venue, 'city' => $city, 'address' => $addr,
                 'status' => 'published', 'created_at' => $now, 'updated_at' => $now,
             ]);
@@ -59,7 +80,7 @@ class EventSeeder extends Seeder
         }
         // Satu event draft menunggu persetujuan admin
         $this->db->table('events')->insert([
-            'organizer_id' => 3, 'category_id' => 5, 'event_name' => 'Hackathon Kampus 2027', 'slug' => 'hackathon-kampus-2027',
+            'organizer_id' => 3, 'community_id' => $communityIds[3], 'category_id' => 5, 'event_name' => 'Hackathon Kampus 2027', 'slug' => 'hackathon-kampus-2027',
             'description' => 'Kompetisi membangun produk digital selama 24 jam.', 'event_date' => $d(75), 'start_time' => '08:00', 'end_time' => '20:00',
             'venue' => 'Gedung Serbaguna ITS', 'city' => 'Surabaya', 'address' => 'Kampus ITS Sukolilo, Surabaya', 'status' => 'pending',
             'created_at' => $now, 'updated_at' => $now,

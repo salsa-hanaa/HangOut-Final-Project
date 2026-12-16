@@ -5,12 +5,12 @@ namespace Config;
 use CodeIgniter\Config\BaseConfig;
 
 /**
- * Konfigurasi bisnis TiketKu. Semua nilai dapat dioverride dari .env
+ * Konfigurasi bisnis Hangout. Semua nilai dapat dioverride dari .env
  * dengan prefix "tiketin." (contoh: tiketin.adminFee = 5000).
  */
 class Tiketin extends BaseConfig
 {
-    public string $appName = 'TiketKu';
+    public string $appName = 'Hangout';
 
     /** Biaya admin per booking (Rupiah). */
     public int $adminFee = 5000;

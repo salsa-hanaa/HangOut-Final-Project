@@ -3,6 +3,7 @@
 namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
+use App\Models\CommunityModel;
 use App\Models\EventCategoryModel;
 use App\Models\EventModel;
 use App\Models\EventOfficerModel;
@@ -54,6 +55,7 @@ class EventController extends BaseController
             'title'      => 'Tambah Acara',
             'event'      => null,
             'categories' => model(EventCategoryModel::class)->findAll(),
+            'communities' => model(CommunityModel::class)->scopeFor($this->user)->orderBy('community_name')->findAll(),
             'organizers' => model(UserModel::class)->byRole('organizer'),
         ]);
     }
@@ -63,9 +65,17 @@ class EventController extends BaseController
         if (! $this->validate($this->rules(true))) {
             return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
         }
+        $organizerId = $this->user['role'] === 'admin'
+            ? (int) ($this->request->getPost('organizer_id') ?: $this->user['id'])
+            : (int) $this->user['id'];
+        $communityId = $this->manageableCommunityId((int) $this->request->getPost('community_id'), $organizerId);
+        if ($communityId === null) {
+            return redirect()->back()->withInput()->with('error', 'Pilih komunitas yang dimiliki organizer acara ini.');
+        }
         $data = $this->collect();
+        $data['community_id'] = $communityId;
         $data['slug']         = model(EventModel::class)->makeSlug($data['event_name']);
-        $data['organizer_id'] = $this->user['role'] === 'admin' ? (int) ($this->request->getPost('organizer_id') ?: $this->user['id']) : $this->user['id'];
+        $data['organizer_id'] = $organizerId;
         $data['status']       = $this->resolveStatus((string) $this->request->getPost('status'), null);
         try {
             $data['poster'] = $this->handlePoster();
@@ -85,6 +95,7 @@ class EventController extends BaseController
             'title'      => 'Ubah Acara',
             'event'      => $this->ownedEvent($id),
             'categories' => model(EventCategoryModel::class)->findAll(),
+            'communities' => model(CommunityModel::class)->scopeFor($this->user)->orderBy('community_name')->findAll(),
             'organizers' => model(UserModel::class)->byRole('organizer'),
         ]);
     }
@@ -95,7 +106,15 @@ class EventController extends BaseController
         if (! $this->validate($this->rules(false))) {
             return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
         }
+        $organizerId = $this->user['role'] === 'admin' && $this->request->getPost('organizer_id')
+            ? (int) $this->request->getPost('organizer_id')
+            : (int) $event['organizer_id'];
+        $communityId = $this->manageableCommunityId((int) $this->request->getPost('community_id'), $organizerId);
+        if ($communityId === null) {
+            return redirect()->back()->withInput()->with('error', 'Pilih komunitas yang dimiliki organizer acara ini.');
+        }
         $data = $this->collect();
+        $data['community_id'] = $communityId;
         if ($data['event_name'] !== $event['event_name']) {
             $data['slug'] = model(EventModel::class)->makeSlug($data['event_name'], $id);
         }
@@ -182,6 +201,7 @@ class EventController extends BaseController
         $cfg   = config('Tiketin');
         $rules = [
             'event_name'  => 'required|min_length[5]|max_length[200]',
+            'community_id' => 'required|is_not_unique[communities.id]',
             'category_id' => 'required|is_not_unique[event_categories.id]',
             'description' => 'required|min_length[20]',
             'event_date'  => 'required|valid_date[Y-m-d]' . ($isNew ? '|after_today' : ''),
@@ -206,6 +226,7 @@ class EventController extends BaseController
         $p = fn ($k) => trim((string) $this->request->getPost($k));
         return [
             'event_name'  => $p('event_name'),
+            'community_id' => (int) $p('community_id'),
             'category_id' => (int) $p('category_id'),
             'description' => $p('description'),
             'event_date'  => $p('event_date'),
@@ -215,6 +236,12 @@ class EventController extends BaseController
             'city'        => $p('city'),
             'address'     => $p('address'),
         ];
+    }
+
+    private function manageableCommunityId(int $id, int $organizerId): ?int
+    {
+        $community = model(CommunityModel::class)->scopeFor($this->user)->find($id);
+        return $community && (int) $community['owner_id'] === $organizerId ? $id : null;
     }
 
     /** Organizer tidak bisa langsung publish bila persetujuan admin diaktifkan. */

@@ -1,6 +1,6 @@
 <?= $this->extend('auth/_layout') ?>
 <?= $this->section('form') ?>
-<h1 class="h4 fw-bold mb-1">Masuk ke TiketKu</h1>
+<h1 class="h4 fw-bold mb-1">Masuk ke <?= esc(config('Tiketin')->appName) ?></h1>
 <p class="text-secondary mb-4">Gunakan email dan password Anda.</p>
 <form action="<?= base_url('auth/login') ?>" method="post" novalidate>
   <?= csrf_field() ?>

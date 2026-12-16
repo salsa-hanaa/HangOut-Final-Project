@@ -33,6 +33,16 @@ final class ReportServiceTest extends TiketinTestCase
         $this->assertSame([3, 1, 2], array_slice($r['rows'][0], 2, 3));
     }
 
+    public function testAttendeeReportIncludesTotal(): void
+    {
+        $this->paidBooking([2 => 3]);
+
+        $report = service('reportService')->build('attendees', [], ['id' => 1, 'role' => 'admin']);
+
+        $this->assertCount(3, $report['rows']);
+        $this->assertSame('Total peserta: 3', $report['summary']);
+    }
+
     public function testExports(): void
     {
         $this->paidBooking();

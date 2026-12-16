@@ -59,6 +59,7 @@ class ReportService
         $title = self::TYPES[$type];
         $money = [];
         $totals = null;
+        $summary = null;
 
         switch ($type) {
             case 'events':
@@ -150,6 +151,7 @@ class ReportService
                     $this->applyFilters($this->scope($b, $user), $filters, 't.issued_at');
                     $columns = ['Kode Tiket', 'Nama Peserta', 'Email', 'Acara', 'Kategori', 'Kode Booking', 'Status', 'Waktu Check-in'];
                     $rows = array_map(static fn ($r) => [$r['ticket_code'], $r['attendee_name'], $r['attendee_email'], $r['event_name'], $r['ticket_name'], $r['booking_code'], ucfirst($r['status']), tgl_jam($r['used_at'])], $b->get()->getResultArray());
+                    $summary = 'Total peserta: ' . count($rows);
                 } else {
                     $b = $this->db->table('events e')
                         ->select("e.event_name, e.event_date,
@@ -166,7 +168,7 @@ class ReportService
                 break;
         }
 
-        return compact('title', 'columns', 'rows', 'money', 'totals');
+        return compact('title', 'columns', 'rows', 'money', 'totals', 'summary');
     }
 
     public function toPdf(array $report, array $filters): string
@@ -184,7 +186,7 @@ class ReportService
     {
         $sheet = ($book = new Spreadsheet())->getActiveSheet();
         $sheet->setTitle(mb_substr($report['title'], 0, 31));
-        $sheet->setCellValue('A1', 'TiketKu - Laporan ' . $report['title']);
+        $sheet->setCellValue('A1', config('Tiketin')->appName . ' - Laporan ' . $report['title']);
         $sheet->getStyle('A1')->getFont()->setBold(true)->setSize(14);
         $period = (! empty($filters['date_from']) || ! empty($filters['date_to']))
             ? 'Periode: ' . (($filters['date_from'] ?? '') ?: '...') . ' s/d ' . (($filters['date_to'] ?? '') ?: '...') : 'Periode: semua';
