@@ -6,28 +6,26 @@ NRP: 5025251191
 Kelas: PBKK C  
 
 <p align="center">
-  <a href="https://www.youtube.com/watch?v=lMBqbSR7R0Q">
-    <img src="https://img.youtube.com/vi/lMBqbSR7R0Q/maxresdefault.jpg" width="600" alt="Video Demonstrasi">
+  <a href="https://youtu.be/mqcjNXySLBE">
+    <img src="https://img.youtube.com/vi/mqcjNXySLBE/maxresdefault.jpg" width="600" alt="Video Demonstrasi">
   </a>
   <br>
-  <em>Klik gambar di atas untuk menonton video demonstrasi di <a href="https://www.youtube.com/watch?v=lMBqbSR7R0Q">YouTube</a>.</em>
+  <em>Klik gambar di atas untuk menonton video demonstrasi di <a href="https://youtu.be/mqcjNXySLBE">YouTube</a>.</em>
 </p>
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------
 
 ## Tampilan User
-<img width="1814" height="957" alt="image" src="https://github.com/user-attachments/assets/1e5a9559-4228-4b2f-95d0-50de1ea871b2" />
-<img width="1814" height="957" alt="image" src="https://github.com/user-attachments/assets/39571e4c-4a2f-42b2-8117-adcd6dc1ad5a" />
-<img width="1814" height="957" alt="image" src="https://github.com/user-attachments/assets/25c07044-4bfc-46da-bea6-a0999bec3722" />
-<img width="1814" height="957" alt="image" src="https://github.com/user-attachments/assets/2964a6b3-4b72-4e46-9b4d-226138d6e4f4" />
-<img width="1814" height="957" alt="image" src="https://github.com/user-attachments/assets/18cd2c8c-0bec-421e-b57f-9fffa775ebeb" />
-<img width="1814" height="957" alt="image" src="https://github.com/user-attachments/assets/5ec9626a-ca87-40ca-baf8-31c571588e76" />
+<img width="1819" height="960" alt="image" src="https://github.com/user-attachments/assets/26276bcd-9999-478d-80b5-76d49cb84b03" />
+<img width="1819" height="960" alt="image" src="https://github.com/user-attachments/assets/e9299979-7b45-4ada-9dfa-1d4600dc001a" />
+<img width="1819" height="960" alt="image" src="https://github.com/user-attachments/assets/0fc358f9-0d31-46e6-981c-58eb0c12ee81" />
+
+
 
 ## Tampilan Admin
-<img width="1814" height="957" alt="image" src="https://github.com/user-attachments/assets/f0d6fd2f-fa06-4644-8c94-8bd4e6bbea83" />
-<img width="1814" height="957" alt="image" src="https://github.com/user-attachments/assets/d680f261-572b-4603-8da8-25285a7a239f" />
-<img width="1814" height="957" alt="image" src="https://github.com/user-attachments/assets/7e019dc9-fdd2-4c22-9317-fe3e0c1a1517" />
-<img width="1814" height="957" alt="image" src="https://github.com/user-attachments/assets/664e8d26-306a-42d2-b092-22856c46dbf5" />
+<img width="1819" height="960" alt="image" src="https://github.com/user-attachments/assets/30d15a82-ec9f-4aa5-a058-8bdd07ffb173" />
+<img width="1819" height="960" alt="image" src="https://github.com/user-attachments/assets/a0027c99-c721-4ce3-88f5-93a49667680f" />
+<img width="1819" height="960" alt="image" src="https://github.com/user-attachments/assets/70dad7fc-b0d3-49d6-97cb-4ecb155a201f" />
 
 
 
