@@ -11,6 +11,16 @@ Kelas: PBKK C
   </a>
   <br>
   <em>Klik gambar di atas untuk menonton video demonstrasi di <a href="https://youtu.be/mqcjNXySLBE">YouTube</a>.</em>
+</p>  
+
+<br>
+
+<p align="center">
+  <a href="https://salsa-hanaa.blogspot.com/2026/12/hangout-final-project-salsabila-hana.html">
+    <img src="docs/poster-hangout.png" width="500" alt="Artikel Blogspot HANGOUT Final Project">
+  </a>
+  <br>
+  <em>Klik poster di atas untuk membaca dokumentasi lengkap di <a href="https://salsa-hanaa.blogspot.com/2026/12/hangout-final-project-salsabila-hana.html">Blogspot</a>.</em>
 </p>
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------
